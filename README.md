@@ -16,7 +16,7 @@ iCESugar-pro
 * [Reference](#reference)
 
 # iCESugar-pro
-iCESugar-pro is a FPGA development board based on Lattice LFE5U-25F-6BG256C, which is fully supported by the open source toolchain (yosys & nextpnr), the board is designed in DDR2 SODIMM form factor with 106 usable IOs, with on-board 32MB SDRAM, it can run RISC-V Linux. The on-board iCELink debugger (base on ARM Mbed DAPLink) supports drag-and-drop programming, you can just drag the FPGA bitstream into the virtual disk to program, and with a additional USB CDC serial port direct connect to FPGA, so you can only use one Type C cable to develop and test.  
+iCESugar-pro is a FPGA development board based on Lattice LFE5U-25F-6BG256C/LFE5U-45F-7BG256C, which is fully supported by the open source toolchain (yosys & nextpnr), the board is designed in DDR2 SODIMM form factor with 106 usable IOs, with on-board 32MB SDRAM, it can run RISC-V Linux. The on-board iCELink debugger (base on ARM Mbed DAPLink) supports drag-and-drop programming, you can just drag the FPGA bitstream into the virtual disk to program, and with a additional USB CDC serial port direct connect to FPGA, so you can only use one Type C cable to develop and test.  
 <div align=center>
 <img src="https://github.com/wuxx/icesugar-pro/blob/master/doc/iCESugar-pro-1.jpg" width = "700" alt="" align=center />    
 <img src="https://github.com/wuxx/icesugar-pro/blob/master/doc/iCESugar-pro-2.jpg" width = "700" alt="" align=center />    
@@ -31,7 +31,15 @@ LFE5U-25F-6BG256C (BGA256 0.8mm pitch)
 3. Embedded Memory: 1008Kb
 4. Distributed RAM bits: 194Kb
 5. 18 x 18 Multipliers: 28
-6. PLL x 1
+6. PLL/DLL: 2/2
+
+LFE5U-45F-7BG256C (BGA256 0.8mm pitch)
+1. LUTs: 44K
+2. sysMEM Blocks: 18Kb x 108
+3. Embedded Memory: 1944Kb
+4. Distributed RAM bits: 351Kb
+5. 18 x 18 Multipliers: 72
+6. PLL/DLL: 4/4
 
 ### SDRAM
  SDRAM uses IS42S16160B (32MB)
