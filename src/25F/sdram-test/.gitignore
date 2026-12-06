@@ -1,0 +1,11 @@
+# LiteX / Yosys / nextpnr / ecppack build outputs (bitstream, gateware, software)
+build/
+
+# Python byte-code
+__pycache__/
+
+# Local build log
+build.log
+
+# vim swap files
+*.swp

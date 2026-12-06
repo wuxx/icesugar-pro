@@ -16,8 +16,8 @@ shipped with an `LFE5U-25F-6BG256C`).
 | SDRAM PHY | LiteDRAM generic 1:1 SDR PHY (`GENSDRPHY`), same as the upstream iCESugar-Pro project |
 | Clock | 25 MHz crystal → ECP5 PLL → 50 MHz system clock; the SDRAM clock is driven by the FPGA (ball R15, 180° phase shift) |
 | Serial | On-board USB-CDC (iCELink) → FPGA ball B9 (TX) / A9 (RX), 115200 8N1 |
-| LEDs | RGB LED (B11/A11/A12): B11 = test running, A11 = PASS, A12 = FAIL |
-| Device / speed | nextpnr configured with `--45k --package CABGA256 --speed 7`, timing **68.92 MHz** ≥ 50 MHz → PASS |
+| LEDs | RGB LED: **A12 = test running (BLUE)**, **A11 = PASS (GREEN)**, **B11 = FAIL (RED)**, active high |
+| Device / speed | nextpnr configured with `--45k --package CABGA256 --speed 7`, timing **57.81 MHz** ≥ 50 MHz → PASS |
 
 The pin constraints are taken 1:1 from the reference LPF
 `linux-on-litex-vexriscv/build/ulx3s/gateware_icesugar_pro_v1.3/top_bg256.lpf` and were
@@ -207,7 +207,7 @@ image — compare the first 64 bytes with `xxd` to confirm the packaging is corr
 
 ### PASS (automatic run at power-up)
 
-Measured with the final bitstream (BIOS with `boot_sequence()` skipped, timing 68.92 MHz):
+Measured with the final bitstream (BIOS with `boot_sequence()` skipped, timing 57.81 MHz):
 
 ```
 SDRAM TEST RESULT: PASS (0 errors)

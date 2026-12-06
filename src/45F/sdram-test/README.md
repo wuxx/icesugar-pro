@@ -14,8 +14,8 @@ SDRAM（`IS42S16160B`，32MB）测试工程，基于 **LiteX / LiteDRAM**。
 | SDRAM PHY | LiteDRAM 通用 1:1 SDR PHY（`GENSDRPHY`），与上游 iCESugar-Pro 工程一致 |
 | 时钟 | 25MHz 晶振 → ECP5 PLL → 50MHz 系统时钟；SDRAM 时钟由 FPGA 输出（ball R15，相移 180°） |
 | 串口 | 板上 USB-CDC（iCELink）→ FPGA ball B9(TX)/A9(RX)，115200 8N1 |
-| 指示灯 | RGB LED（B11/A11/A12）：B11=测试中，A11=PASS，A12=FAIL |
-| 器件/速度 | nextpnr 按 `--45k --package CABGA256 --speed 7` 配置，时序 **68.92MHz** ≥ 50MHz PASS |
+| 指示灯 | RGB LED：**A12=测试中（蓝）**，**A11=PASS（绿）**，**B11=FAIL（红）**，高电平点亮 |
+| 器件/速度 | nextpnr 按 `--45k --package CABGA256 --speed 7` 配置，时序 **57.81MHz** ≥ 50MHz PASS |
 
 引脚约束 1:1 来自参考 LPF
 `linux-on-litex-vexriscv/build/ulx3s/gateware_icesugar_pro_v1.3/top_bg256.lpf`，
@@ -186,7 +186,7 @@ ecppack <config> --svf <out>.svf --bit <out>.bit --bootaddr 0     # 不压缩，
 
 ### PASS（上电自动执行）
 
-用最终版位流（BIOS 跳过 `boot_sequence()`、时序 68.92MHz）实测：
+用最终版位流（BIOS 跳过 `boot_sequence()`、时序 57.81MHz）实测：
 
 ```
 SDRAM TEST RESULT: PASS (0 errors)

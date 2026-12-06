@@ -22,7 +22,7 @@
  * The verdict is printed on the UART:
  *      "SDRAM TEST RESULT: PASS (0 errors)"  or  "... FAIL (n errors) ..."
  * and mirrored on the RGB LED:
- *      ball A11 = PASS, ball A12 = FAIL, ball B11 = test running.
+ *      ball A12 = BLUE (test running), ball A11 = GREEN (PASS), ball B11 = RED (FAIL).
  */
 
 #include <stdio.h>
@@ -50,18 +50,26 @@
 #define SDRAM_BYTES ((unsigned long)MAIN_RAM_SIZE)
 #define SDRAM_WORDS (SDRAM_BYTES/4)
 
-/* LEDs (iCESugar-Pro RGB LED) ------------------------------------------------------------------- */
+/* LEDs (iCESugar-Pro RGB LED, schematic iCESugar-Pro-v1.3.pdf) ------------------------------------ */
+/*   ball B11 = PT49A = RED   anode (2.7K to GND) -> high level = ON                              */
+/*   ball A11 = PT53A = GREEN anode (2.7K to GND) -> high level = ON                              */
+/*   ball A12 = PT53B = BLUE  anode (1K   to GND) -> high level = ON                              */
 
-#define LED_RUN   0 /* ball B11 */
-#define LED_PASS  1 /* ball A11 */
-#define LED_FAIL  2 /* ball A12 */
+#define LED_RUN   2 /* ball A12 / PT53B = BLUE  : test running */
+#define LED_PASS  1 /* ball A11 / PT53A = GREEN : PASS */
+#define LED_FAIL  0 /* ball B11 / PT49A = RED   : FAIL */
 
-#ifdef CSR_LEDS_OUT_BASE
+/* The generated csr.h names the LED CSR fields "CSR_<csr>_<field>_ADDR" /
+ * "CSR_<csr>_<field>_SIZE" (older LiteX used "..._BASE"), so the presence of
+ * the CSR has to be probed with all of them: if the probe fails the LED output
+ * silently stays at 0 and nothing lights up. */
+#if defined(CSR_LEDS_OUT_ADDR) || defined(CSR_LEDS_OUT_BASE) || defined(CSR_LEDS_BASE)
 static void leds_set(unsigned int value)
 {
-	leds_out_write(value);
+	leds_out_write((uint8_t)value);
 }
 #else
+#warning "LED CSR not found in csr.h: the RGB LED will not be driven."
 static void leds_set(unsigned int value)
 {
 	(void)value;
